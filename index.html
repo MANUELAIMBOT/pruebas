@@ -2292,7 +2292,30 @@
       registeredAt: '14 Mar 2026',
       loggedIn: true
     };
-// ... existing code ... -->
+    const DEFAULT_CART = [
+      { id: 'sensi-ios', qty: 1 },
+      { id: 'd-520', qty: 1 }
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        id: 'FS-1042',
+        date: '12 Dic 2026',
+        items: 'Sensi iPhone (iOS) x1',
+        method: 'PayPal',
+        total: 8.00,
+        status: 'Completado'
+      },
+      {
+        id: 'FS-1038',
+        date: '04 Dic 2026',
+        items: '520 + 52 Diamantes x1',
+        method: 'Binance',
+        total: 5.37,
+        status: 'Completado'
+      }
+    ];
+
     const $ = (id) => document.getElementById(id);
     const fmt = (n) => `$${Number(n).toFixed(2)} USD`;
     const getCat = (id) => CATEGORIES.find(c => c.id === id) || CATEGORIES[0];
@@ -3035,7 +3058,101 @@
       selectEl.value = detected;
       showToast(`Región detectada: ${detected}`);
     });
-// ... existing code ... -->
+    // Listeners faltantes del tramo recortado
+    if ($('searchDesktop')) {
+      $('searchDesktop').addEventListener('input', (e) => syncSearch(e.target.value));
+    }
+    if ($('searchMobile')) {
+      $('searchMobile').addEventListener('input', (e) => syncSearch(e.target.value));
+    }
+    if ($('toggleMobileSearch')) {
+      $('toggleMobileSearch').addEventListener('click', () => {
+        const bar = $('mobileSearchBar');
+        bar.classList.toggle('hidden');
+        if (!bar.classList.contains('hidden') && $('searchMobile')) {
+          $('searchMobile').focus();
+        }
+      });
+    }
+    if ($('cancelEditProfileBtn')) {
+      $('cancelEditProfileBtn').addEventListener('click', () => {
+        $('profileEditForm').classList.add('hidden');
+        $('profileReadView').classList.remove('hidden');
+      });
+    }
+    if ($('profileEditForm')) {
+      $('profileEditForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        profile.ffId = $('editFfId').value.trim();
+        profile.name = $('editName').value.trim() || profile.name;
+        profile.email = $('editEmail').value.trim() || profile.email;
+        profile.country = $('editCountry').value;
+        profile.phone = $('editPhone').value.trim();
+        persistAll();
+        $('profileEditForm').classList.add('hidden');
+        $('profileReadView').classList.remove('hidden');
+        renderAccountHeaderAndDrawer();
+        renderAccountDashboard();
+        showToast('Datos guardados');
+      });
+    }
+    if ($('lookupFfNameHelperBtn')) {
+      $('lookupFfNameHelperBtn').addEventListener('click', () => {
+        const idVal = ($('editFfId').value || '').trim();
+        $('lookupStatusText').textContent = idVal
+          ? `ID ${idVal} listo para consultar en tu backend/API.`
+          : 'Ingresa un ID de Free Fire primero.';
+      });
+    }
+
+    function safeLoadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeLoadString(key, fallback) {
+      try {
+        return localStorage.getItem(key) || fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function syncSearch(val) {
+      searchQuery = val;
+      if ($('searchDesktop')) $('searchDesktop').value = val;
+      if ($('searchMobile')) $('searchMobile').value = val;
+      if (activeView !== 'store') {
+        switchView('store');
+      } else {
+        renderDrawerNav();
+        renderStore();
+      }
+    }
+
+    let profile = { ...DEFAULT_PROFILE, ...safeLoadJSON('fs_profile_v3', DEFAULT_PROFILE) };
+    let cart = Array.isArray(safeLoadJSON('fs_cart_v4', DEFAULT_CART))
+      ? safeLoadJSON('fs_cart_v4', DEFAULT_CART)
+      : DEFAULT_CART.map(item => ({ ...item }));
+    let orders = Array.isArray(safeLoadJSON('fs_orders_v3', DEFAULT_ORDERS))
+      ? safeLoadJSON('fs_orders_v3', DEFAULT_ORDERS)
+      : [...DEFAULT_ORDERS];
+
+    let preferredPayment = safeLoadString('fs_pref_pay_v3', 'PayPal');
+    let selectedPayment = safeLoadString('fs_selected_pay_v4', preferredPayment);
+    let paymentSelectorOpen = false;
+    let storeMode = 'home';
+    let activeView = 'store';
+    let searchQuery = '';
+    let authMode = 'login';
+    let toastTimer;
+
     // ---------- INIT ----------
     ensureCountryDetected(false);
     renderDrawerNav();

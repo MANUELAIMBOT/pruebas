@@ -73,8 +73,7 @@
         radial-gradient(circle at 12% 6%, rgba(99, 112, 255, 0.28) 0%, transparent 42%),
         radial-gradient(circle at 88% 12%, rgba(35, 197, 102, 0.22) 0%, transparent 40%),
         radial-gradient(circle at 50% 94%, rgba(125, 137, 255, 0.22) 0%, transparent 46%);
-      background-attachment: fixed;
-    }
+      }
 
     button, input, select {
       font-family: inherit;
@@ -138,8 +137,8 @@
       z-index: 40;
       padding-top: var(--safe-top);
       background: rgba(17, 18, 20, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -408,7 +407,7 @@
       display: flex; flex-direction: column; gap: 16px;
     }
 
-    .hero-glow-1, .hero-glow-2 { position: absolute; border-radius: 999px; filter: blur(50px); pointer-events: none; }
+    .hero-glow-1, .hero-glow-2 { position: absolute; border-radius: 999px; display: none; pointer-events: none; }
     .hero-glow-1 { width: 220px; height: 220px; top: -80px; right: -60px; background: rgba(88, 101, 242, 0.24); }
     .hero-glow-2 { width: 180px; height: 180px; bottom: -80px; left: 35%; background: rgba(35, 165, 90, 0.16); }
 
@@ -427,7 +426,7 @@
     .badge-top { background: var(--accent-soft); color: #A5B0FF; border: 1px solid var(--accent-border); }
     .badge-offer { background: var(--amber-soft); color: var(--amber-light); border: 1px solid var(--amber-border); }
 
-    .pulse-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--green); animation: pulseGreen 2s infinite; flex-shrink: 0; }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--green); animation: none; flex-shrink: 0; }
     @keyframes pulseGreen {
       0%, 100% { box-shadow: 0 0 0 0 rgba(35, 165, 90, 0.75); }
       50% { box-shadow: 0 0 0 5px rgba(35, 165, 90, 0); }
@@ -475,7 +474,7 @@
       border: 1px solid rgba(88, 101, 242, 0.28); display: flex; align-items: center; justify-content: center;
       color: #B4BEFF; overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .card-visual-btn .big-svg svg { width: clamp(46px, 6vw, 62px); height: clamp(46px, 6vw, 62px); filter: drop-shadow(0 0 12px rgba(88, 101, 242, 0.5)); }
+    .card-visual-btn .big-svg svg { width: clamp(46px, 6vw, 62px); height: clamp(46px, 6vw, 62px); filter: none; }
 
     .card-badge-float { position: absolute; top: 8px; right: 8px; }
     .card-cat-float {
@@ -582,7 +581,7 @@
     }
 
     /* Drawers & Modals */
-    .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
+    .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.68); backdrop-filter: none; opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
     .overlay.open { opacity: 1; pointer-events: auto; }
 
     .drawer { position: fixed; top: 0; bottom: 0; z-index: 55; background: var(--bg-elevated); display: flex; flex-direction: column; padding-top: var(--safe-top); padding-bottom: var(--safe-bottom); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -625,7 +624,7 @@
     .payment-selector-box { background: var(--bg-card); border: 1px solid var(--accent-border); border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
     .payment-selection-status { background: rgba(35, 165, 90, 0.1); border: 1px solid rgba(35, 165, 90, 0.35); border-radius: 10px; padding: 8px 10px; font-size: 11.5px; font-weight: 700; color: var(--green-light); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    .modal-overlay { position: fixed; inset: 0; z-index: 65; padding: 16px; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; }
+    .modal-overlay { position: fixed; inset: 0; z-index: 65; padding: 16px; background: rgba(0, 0, 0, 0.72); backdrop-filter: none; display: none; align-items: center; justify-content: center; }
     .modal-overlay.open { display: flex; }
     .modal-panel { width: 100%; max-width: 440px; max-height: 90dvh; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--accent-border); border-radius: var(--radius-xl); }
     .modal-head { padding: 16px 18px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -643,35 +642,38 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast-inner { background: var(--bg-card); border: 1px solid var(--green-border); border-radius: 12px; padding: 10px 16px; font-size: 13px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
 
-    /* ==================== NEON BOOST & CHECKOUT FOCUS MODE ==================== */
+    /* ==================== NORMAL NEON & LIGHTWEIGHT CHECKOUT ==================== */
     .hero {
-      box-shadow: 0 0 46px -8px rgba(99, 112, 255, 0.58), 0 0 22px -10px rgba(35, 197, 102, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 24px -14px rgba(99, 112, 255, 0.35);
     }
     .product-card {
-      box-shadow: 0 0 22px -14px rgba(99, 112, 255, 0.38);
+      content-visibility: auto;
+      contain-intrinsic-size: auto 320px;
+      box-shadow: none;
     }
     .product-card:hover {
-      border-color: rgba(130, 142, 255, 0.88);
-      box-shadow: 0 0 0 1px rgba(130, 142, 255, 0.45), 0 0 32px -6px rgba(99, 112, 255, 0.72), 0 0 18px -12px rgba(35, 197, 102, 0.45);
+      border-color: rgba(130, 142, 255, 0.65);
+      box-shadow: 0 8px 20px -12px rgba(99, 112, 255, 0.32);
+      transform: translateY(-2px);
     }
     .btn-neon {
-      box-shadow: 0 0 22px rgba(99, 112, 255, 0.62);
+      box-shadow: 0 0 12px rgba(99, 112, 255, 0.32);
     }
     .btn-neon:hover {
-      box-shadow: 0 0 32px rgba(130, 142, 255, 0.92);
+      box-shadow: 0 0 16px rgba(130, 142, 255, 0.45);
     }
     .btn-success {
-      box-shadow: 0 0 22px rgba(35, 197, 102, 0.58);
+      box-shadow: 0 0 12px rgba(35, 197, 102, 0.3);
     }
     .btn-success:hover {
-      box-shadow: 0 0 32px rgba(105, 245, 162, 0.88);
+      box-shadow: 0 0 16px rgba(105, 245, 162, 0.42);
     }
     .header-brand-btn {
-      box-shadow: 0 0 22px rgba(99, 112, 255, 0.48);
+      box-shadow: 0 0 12px rgba(99, 112, 255, 0.25);
     }
     .panel-card {
-      border-color: rgba(114, 137, 255, 0.38);
-      box-shadow: 0 0 28px -12px rgba(99, 112, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-color: rgba(114, 137, 255, 0.3);
+      box-shadow: none;
     }
 
     body.checkout-mode .site-header,
@@ -679,22 +681,19 @@
       display: none !important;
     }
     body.checkout-mode main {
-      padding-top: max(18px, var(--safe-top));
-      padding-bottom: max(36px, var(--safe-bottom));
+      padding-top: max(16px, var(--safe-top));
+      padding-bottom: max(28px, var(--safe-bottom));
     }
     .checkout-neon-stage {
       position: relative;
-      border-radius: 26px;
-      padding: clamp(16px, 3vw, 28px);
-      background:
-        radial-gradient(circle at 15% 10%, rgba(99, 112, 255, 0.34) 0%, transparent 46%),
-        radial-gradient(circle at 88% 18%, rgba(35, 197, 102, 0.28) 0%, transparent 44%),
-        linear-gradient(160deg, rgba(22, 24, 34, 0.98) 0%, rgba(13, 14, 20, 0.99) 100%);
-      border: 1px solid rgba(130, 142, 255, 0.65);
-      box-shadow: 0 0 55px -10px rgba(99, 112, 255, 0.65), 0 0 36px -16px rgba(35, 197, 102, 0.45);
+      border-radius: 22px;
+      padding: clamp(14px, 2.5vw, 22px);
+      background: linear-gradient(160deg, rgba(22, 24, 32, 0.98) 0%, rgba(15, 16, 22, 0.99) 100%);
+      border: 1px solid rgba(114, 137, 255, 0.48);
+      box-shadow: 0 12px 30px -16px rgba(99, 112, 255, 0.35);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
     .checkout-top-exit {
       display: flex;
@@ -705,15 +704,13 @@
     }
     .checkout-neon-title {
       margin: 0;
-      font-size: clamp(22px, 3.6vw, 32px);
+      font-size: clamp(20px, 3.2vw, 28px);
       font-weight: 900;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       color: #FFFFFF;
-      text-shadow: 0 0 18px rgba(130, 142, 255, 0.85), 0 0 36px rgba(99, 112, 255, 0.55);
     }
     .checkout-neon-title span {
-      color: #79F7AE;
-      text-shadow: 0 0 18px rgba(105, 245, 162, 0.85);
+      color: #69F5A2;
     }
 
   </style>
@@ -1461,7 +1458,10 @@
         area.innerHTML = CATEGORIES.map(cat => {
           const catProducts = products.filter(p => p.cat === cat.id);
           const featuredItems = cat.featured.map(fid => catProducts.find(p => p.id === fid)).filter(Boolean);
-          const items = featuredItems.length ? featuredItems : catProducts.slice(0, 2);
+          const customAdded = catProducts.filter(
+            p => !DEFAULT_PRODUCTS.some(dp => dp.id === p.id) && !featuredItems.some(fi => fi.id === p.id)
+          );
+          const items = [...featuredItems, ...customAdded];
           return `
             <div class="section-block">
               <div class="section-head">
@@ -1740,23 +1740,38 @@
       } catch (_) {}
     }
 
-    // RTDB Listeners
+    // RTDB Listeners (nunca borra el catálogo base si subes solo 1 producto)
+    let rtdbProducts = [];
+
+    function normalizeProductEntry(id, v) {
+      if (!v || typeof v !== 'object') return null;
+      const cleanId = String(v.id || id || '').trim();
+      if (!cleanId) return null;
+      const rawCat = String(v.cat || v.category || v.zona || v.section || 'sensi').toLowerCase();
+      const cat = CATEGORIES.some(c => c.id === rawCat) ? rawCat : 'sensi';
+      const badge = String(v.badge || 'DISPONIBLE');
+      const badgeType = v.badgeType || (badge.toUpperCase().includes('TOP') ? 'top' : badge.toUpperCase().includes('OFERT') ? 'offer' : 'green');
+      return {
+        id: cleanId,
+        cat,
+        title: String(v.title || v.name || 'Producto'),
+        price: Number(v.price ?? 0),
+        badge,
+        badgeType,
+        spec: String(v.spec || v.desc || v.description || 'Producto disponible en Flawless Shop'),
+        delivery: String(v.delivery || 'Entrega inmediata tras confirmar pago')
+      };
+    }
+
     onValue(ref(db, 'PRODUCTOS'), (snap) => {
       if (snap.exists()) {
         const raw = snap.val();
-        const list = Array.isArray(raw) ? raw.filter(Boolean) : Object.entries(raw || {}).map(([id, v]) => ({ id, ...v }));
-        if (list.length) {
-          baseProducts = list.map(i => ({
-            id: String(i.id),
-            cat: i.cat || 'sensi',
-            title: i.title || 'Producto',
-            price: Number(i.price || 0),
-            badge: i.badge || 'DISPONIBLE',
-            badgeType: i.badgeType || 'green',
-            spec: i.spec || '',
-            delivery: i.delivery || 'Entrega inmediata tras confirmar pago'
-          }));
-        }
+        const entries = Array.isArray(raw)
+          ? raw.map((v, idx) => [String(v?.id ?? idx), v])
+          : Object.entries(raw || {});
+        rtdbProducts = entries.map(([id, v]) => normalizeProductEntry(id, v)).filter(Boolean);
+      } else {
+        rtdbProducts = [];
       }
       mergeCatalogProducts();
       renderStore(); renderDrawerNav(); renderCart();
@@ -1768,24 +1783,18 @@
     });
 
     let extraProducts = [];
-    let baseProducts = [...DEFAULT_PRODUCTS];
+    const baseProducts = [...DEFAULT_PRODUCTS];
 
     function mergeCatalogProducts() {
       const map = new Map();
       baseProducts.forEach(p => map.set(String(p.id), { ...p }));
+      rtdbProducts.forEach(p => {
+        if (!p || !p.id) return;
+        map.set(String(p.id), { ...p });
+      });
       extraProducts.forEach(p => {
         if (!p || !p.id) return;
-        map.set(String(p.id), {
-          id: String(p.id),
-          cat: p.cat || 'sensi',
-          title: p.title || 'Producto',
-          price: Number(p.price || 0),
-          badge: p.badge || 'DISPONIBLE',
-          badgeType: p.badgeType || 'green',
-          spec: p.spec || '',
-          delivery: p.delivery || 'Entrega inmediata tras confirmar pago',
-          fromConfigExtra: true
-        });
+        map.set(String(p.id), { ...p, fromConfigExtra: true });
       });
       products = Array.from(map.values());
     }
@@ -1803,19 +1812,10 @@
 
       const rawExtra = d.productos || d.PRODUCTS || d.items || null;
       if (rawExtra) {
-        const list = Array.isArray(rawExtra)
-          ? rawExtra.filter(Boolean)
-          : Object.entries(rawExtra || {}).map(([id, v]) => ({ id, ...(v || {}) }));
-        extraProducts = list.map(i => ({
-          id: String(i.id),
-          cat: i.cat || 'sensi',
-          title: i.title || 'Producto',
-          price: Number(i.price || 0),
-          badge: i.badge || 'DISPONIBLE',
-          badgeType: i.badgeType || 'green',
-          spec: i.spec || '',
-          delivery: i.delivery || 'Entrega inmediata tras confirmar pago'
-        }));
+        const entries = Array.isArray(rawExtra)
+          ? rawExtra.map((v, idx) => [String(v?.id ?? `extra_${idx}`), v])
+          : Object.entries(rawExtra || {});
+        extraProducts = entries.map(([id, v]) => normalizeProductEntry(id, v)).filter(Boolean);
       } else {
         extraProducts = [];
       }
@@ -1865,19 +1865,48 @@
       showToast(`${selectedPayment} copiado`);
     });
 
-    $('checkoutProofInput').addEventListener('change', (e) => {
+    async function compressProofImage(file, maxSide = 1024, quality = 0.72) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let { width, height } = img;
+          if (width > maxSide || height > maxSide) {
+            if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; }
+            else { width = Math.round((width * maxSide) / height); height = maxSide; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          resolve({ dataUrl, mime: 'image/jpeg', base64: dataUrl.split(',')[1] || '' });
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = String(reader.result || '');
+            resolve({ dataUrl, mime: file.type || 'image/jpeg', base64: dataUrl.split(',')[1] || '' });
+          };
+          reader.readAsDataURL(file);
+        };
+        img.src = url;
+      });
+    }
+
+    $('checkoutProofInput').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      proofMime = file.type || 'image/jpeg';
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const dataUrl = String(reader.result || '');
-        proofBase64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : '';
-        $('checkoutProofPreviewBox').innerHTML = `<img src="${dataUrl}" style="max-width:100%;max-height:280px;border-radius:10px;" />`;
-        $('checkoutSubmitProofBtn').disabled = !cart.length;
-        await verifyProofWithFreeApi(proofBase64, proofMime);
-      };
-      reader.readAsDataURL(file);
+      $('checkoutOcrStatus').textContent = 'Optimizando captura para envío rápido...';
+      const compressed = await compressProofImage(file);
+      proofMime = compressed.mime;
+      proofBase64 = compressed.base64;
+      $('checkoutProofPreviewBox').innerHTML = `<img src="${compressed.dataUrl}" loading="lazy" decoding="async" style="max-width:100%;max-height:240px;border-radius:10px;" />`;
+      $('checkoutSubmitProofBtn').disabled = !cart.length;
+      await verifyProofWithFreeApi(proofBase64, proofMime);
     });
     $('checkoutSubmitProofBtn').addEventListener('click', async () => {
       if (!proofBase64 || !cart.length) return;
